@@ -17,6 +17,11 @@ Projeto final de **Machine Learning — Deep Learning** · Prof. Claudinei Dias 
 
 </div>
 
+<p align="center">
+  <img src="docs/img/demo-comparacao.png" alt="Demo Gradio: a mesma pergunta no RAG naive, que não encontra a resposta, e no híbrido com reranking, que responde citando a fonte" width="900">
+  <br><sub>Aba "Comparar naive × avançado" da demo: a mesma pergunta nos dois pipelines.</sub>
+</p>
+
 ---
 
 ## Em resumo

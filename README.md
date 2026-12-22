@@ -6,7 +6,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-modelos%20abertos-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/)
-[![Notebooks](https://img.shields.io/badge/Notebooks-Colab%20no%20Google%20Drive-F9AB00?logo=googlecolab&logoColor=white)](https://drive.google.com/drive/folders/1r90vmVaAYC0WGnt0sJ-DdDv19ggnzzX7?usp=drive_link)
+[![Notebooks](https://img.shields.io/badge/Notebooks-Colab%20no%20Google%20Drive-F9AB00?logo=googlecolab&logoColor=white)](https://drive.google.com/drive/folders/1r90vmVaAYC0WGnt0sJ-DdDv19ggnzzX7?usp=sharing)
 [![Índice no Hub](https://img.shields.io/badge/Dataset-rag--nanonq--pt--index-blue?logo=huggingface&logoColor=white)](https://huggingface.co/datasets/mariele-vieira/rag-nanonq-pt-index)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 

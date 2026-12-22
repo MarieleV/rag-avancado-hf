@@ -38,6 +38,19 @@ o projeto **mede** a contribuição de cada uma.
   fusão RRF. Por isso o ganho de 43% parte de uma base mais baixa; a comparação justa é com a busca densa.
 - **O HyDE quase não mudou nada** (+0,02 de Recall@5, dentro do ruído), mas custa ~9 s de LLM por pergunta.
 
+## Minha contribuição
+
+Trabalho em equipe da disciplina; fui responsável pela implementação de ponta a ponta:
+
+- **Arquitetura do pipeline:** escolha dos modelos abertos (`bge-m3`, `bge-reranker-v2-m3`, Qwen3-4B em 4 bits)
+  e do NanoBEIR-pt, para avaliar cada técnica com gabarito em vez de só demonstrá-la.
+- **Código de recuperação:** chunking, tokenização para o BM25, fusão RRF e métricas (Recall@k, MRR@10, nDCG@10)
+  em `src/rag_core.py`, cobertos por testes com pytest.
+- **Experimento:** notebook com as cinco configurações, medição de qualidade e latência, e o mini-GraphRAG.
+- **Demo:** interface Gradio e publicação do índice no Hugging Face Hub, para a demo rodar no Colab sem
+  recalcular os embeddings.
+- **Documentação:** relatório técnico e guia de estudo.
+
 ## Pipeline
 
 ```mermaid
@@ -127,6 +140,7 @@ o LLM em 4 bits na própria GPU do Colab, sem token nem créditos. O link funcio
 ├── tests/test_rag_core.py          # testes das funções puras (pytest)
 ├── results/                        # tabela (JSON) e gráficos gerados pelo notebook
 └── docs/
+    ├── img/                        # print da demo usado neste README
     ├── relatorio.md                # relatório: evolução dos GPTs 2022–2026, estado da arte, experimento
     ├── guia-de-estudo.md           # explicação de cada etapa e perguntas para a apresentação
     └── enunciado-atividade.pdf     # enunciado da disciplina

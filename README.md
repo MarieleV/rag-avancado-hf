@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🔎 RAG Avançado com Hugging Face
+# RAG Avançado com Hugging Face
 
 **Busca híbrida, reranking e HyDE: quanto cada técnica realmente melhora a recuperação em português?**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-modelos%20abertos-FFD21E)](https://huggingface.co/)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-modelos%20abertos-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/)
 [![Notebooks](https://img.shields.io/badge/Notebooks-Colab%20no%20Google%20Drive-F9AB00?logo=googlecolab&logoColor=white)](https://drive.google.com/drive/folders/1r90vmVaAYC0WGnt0sJ-DdDv19ggnzzX7?usp=drive_link)
-[![Índice no Hub](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-rag--nanonq--pt--index-blue)](https://huggingface.co/datasets/mariele-vieira/rag-nanonq-pt-index)
+[![Índice no Hub](https://img.shields.io/badge/Dataset-rag--nanonq--pt--index-blue?logo=huggingface&logoColor=white)](https://huggingface.co/datasets/mariele-vieira/rag-nanonq-pt-index)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
 Projeto final de **Machine Learning — Deep Learning** · Prof. Claudinei Dias · Católica de Santa Catarina<br>
@@ -17,21 +17,41 @@ Projeto final de **Machine Learning — Deep Learning** · Prof. Claudinei Dias 
 
 </div>
 
+<p align="center">
+  <img src="docs/img/demo-comparacao.png" alt="Demo Gradio: a mesma pergunta no RAG naive, que não encontra a resposta, e no híbrido com reranking, que responde citando a fonte" width="900">
+  <br><sub>Aba "Comparar naive × avançado" da demo: a mesma pergunta nos dois pipelines.</sub>
+</p>
+
 ---
 
-## ✨ Em resumo
+## Em resumo
 
 Um pipeline de *Retrieval-Augmented Generation* construído **só com modelos abertos do Hugging Face Hub**, avaliado
 com gabarito em 50 perguntas sobre a Wikipédia em português. Em vez de apenas demonstrar as técnicas de RAG avançado,
 o projeto **mede** a contribuição de cada uma.
 
-| | Principais achados |
-|---|---|
-| 🏆 | **O reranking com cross-encoder foi o maior ganho:** MRR@10 subiu de 0,444 para **0,634** (+43%) sobre a busca híbrida. |
-| ⚠️ | **A busca híbrida sozinha piorou** em relação à densa (Recall@5 de 0,64 para 0,61): o BM25 fraco atrapalhou a fusão RRF. |
-| 🤏 | **O HyDE quase não mudou nada** (+0,02 de Recall@5, dentro do ruído), mas custa ~9 s de LLM por pergunta. |
+### Principais achados
 
-## 🧭 Pipeline
+- **Híbrido + reranking foi a melhor configuração:** MRR@10 de **0,634**, +16% sobre a busca densa simples
+  (0,548) e +43% sobre a busca híbrida sem reranking (0,444).
+- **A busca híbrida sozinha piorou** em relação à densa (Recall@5 de 0,64 para 0,61): o BM25 fraco atrapalhou a
+  fusão RRF. Por isso o ganho de 43% parte de uma base mais baixa; a comparação justa é com a busca densa.
+- **O HyDE quase não mudou nada** (+0,02 de Recall@5, dentro do ruído), mas custa ~9 s de LLM por pergunta.
+
+## Minha contribuição
+
+Trabalho em equipe da disciplina; fui responsável pela implementação de ponta a ponta:
+
+- **Arquitetura do pipeline:** escolha dos modelos abertos (`bge-m3`, `bge-reranker-v2-m3`, Qwen3-4B em 4 bits)
+  e do NanoBEIR-pt, para avaliar cada técnica com gabarito em vez de só demonstrá-la.
+- **Código de recuperação:** chunking, tokenização para o BM25, fusão RRF e métricas (Recall@k, MRR@10, nDCG@10)
+  em `src/rag_core.py`, cobertos por testes com pytest.
+- **Experimento:** notebook com as cinco configurações, medição de qualidade e latência, e o mini-GraphRAG.
+- **Demo:** interface Gradio e publicação do índice no Hugging Face Hub, para a demo rodar no Colab sem
+  recalcular os embeddings.
+- **Documentação:** relatório técnico e guia de estudo.
+
+## Pipeline
 
 ```mermaid
 flowchart LR
@@ -57,7 +77,7 @@ flowchart LR
 | Geração | Resposta citando `[n]` ou recusa explícita | mesmo LLM, 4 bits (NF4) |
 | Extra | Mini-GraphRAG: entidades, relações e comunidades | `networkx` · Louvain |
 
-## 📊 Resultados
+## Resultados
 
 Dataset [`hakari-bench/NanoBEIR-pt`](https://huggingface.co/datasets/hakari-bench/NanoBEIR-pt) (subconjunto
 **NanoNQ**): 5.035 passagens da Wikipédia em português (6.643 *chunks*), 50 perguntas e o gabarito das passagens
@@ -90,7 +110,7 @@ Demonstração didática com 12 trechos: o LLM extrai triplas (entidade, relaç�
 entidades em comunidades e o LLM resume cada comunidade para responder a uma pergunta **global**.
 </details>
 
-## 🖥️ Demo interativa
+## Demo interativa
 
 A interface Gradio permite fazer perguntas, alternar entre RAG naive, híbrido e híbrido + reranking, ligar o HyDE,
 ver de qual posição veio cada trecho e comparar **naive × avançado** lado a lado.
@@ -109,7 +129,7 @@ o LLM em 4 bits na própria GPU do Colab, sem token nem créditos. O link funcio
 > gratuitos do *Inference Providers* acabam rápido. O app (`space/app.py`) continua compatível com um Space: basta
 > enviar o repositório e definir `INDEX_REPO` e `HF_TOKEN`.
 
-## 🗂️ Estrutura
+## Estrutura
 
 ```text
 ├── notebooks/
@@ -120,12 +140,13 @@ o LLM em 4 bits na própria GPU do Colab, sem token nem créditos. O link funcio
 ├── tests/test_rag_core.py          # testes das funções puras (pytest)
 ├── results/                        # tabela (JSON) e gráficos gerados pelo notebook
 └── docs/
+    ├── img/                        # print da demo usado neste README
     ├── relatorio.md                # relatório: evolução dos GPTs 2022–2026, estado da arte, experimento
     ├── guia-de-estudo.md           # explicação de cada etapa e perguntas para a apresentação
     └── enunciado-atividade.pdf     # enunciado da disciplina
 ```
 
-## ▶️ Como executar
+## Como executar
 
 **Notebooks:** os dois estão **já executados e com as saídas** na
 [pasta do Google Drive](https://drive.google.com/drive/folders/1r90vmVaAYC0WGnt0sJ-DdDv19ggnzzX7?usp=drive_link);
@@ -139,14 +160,14 @@ pip install pytest
 pytest tests/
 ```
 
-## 📚 Documentação
+## Documentação
 
-- 📄 [Relatório](docs/relatorio.md): linha do tempo dos GPTs (2022–2026), estado da arte em RAG, metodologia,
+- [Relatório](docs/relatorio.md): linha do tempo dos GPTs (2022–2026), estado da arte em RAG, metodologia,
   resultados e discussão.
-- 🎓 [Guia de estudo](docs/guia-de-estudo.md): cada etapa do pipeline explicada, com perguntas e respostas para
+- [Guia de estudo](docs/guia-de-estudo.md): cada etapa do pipeline explicada, com perguntas e respostas para
   a apresentação.
 
-## 📖 Referências principais
+## Referências principais
 
 - Lewis et al. (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*.
 - Gao et al. (2022). *Precise Zero-Shot Dense Retrieval without Relevance Labels* (HyDE).
